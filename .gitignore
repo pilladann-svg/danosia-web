@@ -1,0 +1,10 @@
+# Paquete que se sube a Easypanel (se genera a partir de site/)
+danosia-web.zip
+# Ícono para la app de Meta (no es parte del sitio)
+icono-meta-1024.png
+# Secretos y archivos locales, por si algún día aparecen
+.env
+*.env
+*.log
+.DS_Store
+Thumbs.db
