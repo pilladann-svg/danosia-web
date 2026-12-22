@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar WhatsApp · Danos IA</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; color: #17262e; margin: 0; padding: 32px 16px; }
+  .card { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { line-height: 1.45; }
+  button { background: #1877f2; color: #fff; border: 0; border-radius: 6px; font-size: 16px; font-weight: 600; padding: 12px 22px; cursor: pointer; width: 100%; margin-top: 12px; }
+  button:disabled { background: #9bb8e6; cursor: wait; }
+  .nota { font-size: 13px; color: #56676f; }
+  pre { background: #f3f8fa; border: 1px solid #c6d9e2; border-radius: 6px; padding: 10px; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+  .ok { color: #2e7d4f; font-weight: 600; }
+  .err { color: #b4532a; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Conectar WhatsApp Business con Danos IA</h1>
+  <p>Este botón conecta la <b>app WhatsApp Business que ya usas</b> con el asistente. Tu número, tus chats y tu app siguen funcionando igual.</p>
+  <p class="nota">Si en algún momento te pide un código por SMS o una llamada para tu número, detente y avisa a Dannes.</p>
+  <button id="btn" disabled>Cargando…</button>
+  <p id="estado" class="nota"></p>
+  <pre id="datos" hidden></pre>
+</div>
+
+<script>
+  var btn = document.getElementById('btn');
+  var estado = document.getElementById('estado');
+  var datos = document.getElementById('datos');
+  function mostrar(obj) { datos.hidden = false; datos.textContent += JSON.stringify(obj, null, 2) + '\n'; }
+
+  window.fbAsyncInit = function () {
+    FB.init({ appId: '1584752776740865', autoLogAppEvents: true, xfbml: false, version: 'v25.0' });
+    btn.disabled = false;
+    btn.textContent = 'Conectar WhatsApp';
+  };
+
+  // Datos de la sesión del registro (cuenta y número) que envía Meta
+  window.addEventListener('message', function (event) {
+    if (typeof event.origin !== 'string' || !/(^|\.)facebook\.com$/.test(new URL(event.origin).hostname)) return;
+    try {
+      var d = JSON.parse(event.data);
+      if (d.type === 'WA_EMBEDDED_SIGNUP') {
+        mostrar({ evento: d.event, datos: d.data });
+        if (d.event === 'FINISH' || d.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING') {
+          estado.innerHTML = '<span class="ok">¡Conectado! Envía una captura de esta pantalla a Dannes.</span>';
+        } else if (d.event === 'CANCEL') {
+          estado.innerHTML = '<span class="err">Se canceló en el paso: ' + ((d.data && d.data.current_step) || '?') + '</span>';
+        }
+      }
+    } catch (e) { /* mensajes que no son del registro */ }
+  });
+
+  btn.addEventListener('click', function () {
+    estado.textContent = 'Se abrirá una ventana de Facebook…';
+    FB.login(function (response) {
+      if (response.authResponse) {
+        mostrar({ codigo_recibido: true });
+      } else {
+        estado.innerHTML = estado.innerHTML || '<span class="err">La ventana se cerró sin terminar.</span>';
+      }
+    }, {
+      config_id: (new URLSearchParams(location.search).get('config') || '1384413683564197'),
+      response_type: 'code',
+      override_default_response_type: true,
+      extras: {
+        setup: {},
+        featureType: 'whatsapp_business_app_onboarding',
+        sessionInfoVersion: '3'
+      }
+    });
+  });
+</script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js"></script>
+</body>
+</html>
