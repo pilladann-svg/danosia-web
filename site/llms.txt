@@ -1,0 +1,35 @@
+# Danos IA
+
+> Danos IA instala en negocios pequeños y medianos de Quito, Ecuador, un asistente de WhatsApp con inteligencia artificial y su panel de clientes: contesta al instante, propone citas del calendario y avisa al dueño en el celular para que apruebe. Funciona en el mismo número del negocio, con la API oficial de WhatsApp Business. La puerta de entrada es una demostración y diagnóstico sin costo de 45 minutos, en persona en Quito o por videollamada. No publica precios: se cotiza tras el diagnóstico.
+
+## Contacto
+
+- WhatsApp: +593999271863 (https://wa.me/593999271863?text=Hola%2C%20quiero%20agendar%20la%20demostraci%C3%B3n%20sin%20costo)
+- Correo: hola@danosia.app
+- Instagram: https://www.instagram.com/danos_ia/
+- Web: https://danosia.app/
+
+## Páginas por rubro
+
+- [Consultorios y clínicas](https://danosia.app/consultorios/): El asistente de DANOS IA contesta el WhatsApp de tu consultorio al instante.
+- [Tiendas y comercios](https://danosia.app/tiendas/): El asistente de DANOS IA atiende el WhatsApp de tu tienda al instante.
+- [Restaurantes y cafeterías](https://danosia.app/restaurantes/): El asistente de DANOS IA contesta el WhatsApp de tu restaurante en la hora pico.
+- [Talleres y servicios técnicos](https://danosia.app/talleres/): El asistente de DANOS IA atiende el WhatsApp de tu taller mientras trabajas.
+- [Viveros y venta de plantas](https://danosia.app/viveros/): El asistente de DANOS IA responde el WhatsApp de tu vivero cuando estás regando o atendiendo.
+
+## Casos reales (sin nombres)
+
+- Consultorio dental (Salud · Quito): Una asistente atiende el WhatsApp del consultorio, responde precios y horarios y propone la cita. La dueña aprueba con un toque desde su celular. Dato: 10 solicitudes el 1.er mes.
+- Vivero y tienda de plantas (Comercio · Quito): Registra ventas, talleres y mantenimientos desde el celular, con la ficha de cada cliente y el recordatorio de saldos cada mes. Dato: 90 ventas y 80 seguimientos.
+- Cooperativa de ahorro (Finanzas · Quito): El reporte de cartera se convierte cada día en listas de cobranza por responsable, con historial de gestiones, fotos de las visitas e informe en PDF. Dato: hasta 32 socios en seguimiento al día.
+- Danna, nuestra asistente (Servicios · Danos IA): Atiende nuestro WhatsApp y esta web, explica el servicio y agenda la demostración sola. Escríbele en el chat de la esquina. Dato: pruébalo ahora.
+
+## Preguntas frecuentes
+
+- ¿Cuánto cuesta el asistente? Depende de tu negocio: cuántos canales atiendes, cuántos mensajes recibes y si necesitas agenda o algo a medida. Por eso empezamos con la demostración y el diagnóstico sin costo, y después te enviamos la propuesta por escrito, con la instalación y el mantenimiento mensual.
+- ¿Tengo que cambiar de número? No. El asistente trabaja en tu mismo número con la API oficial de WhatsApp Business y la coexistencia: tú sigues usando la app de WhatsApp Business en tu celular como siempre. Si hoy usas el WhatsApp normal, te ayudamos a pasarte con una copia de seguridad de tus chats.
+- ¿Y si la IA responde algo mal? Solo responde con la información de tu negocio que revisamos contigo. Lo importante, como citas, precios especiales o quejas, no sale sin tu aprobación, y si el cliente pide hablar con una persona te avisa al instante. Puedes entrar al panel y responder tú cuando quieras.
+- ¿Sirve para mi tipo de negocio? Si recibes preguntas repetidas por WhatsApp o das citas, casi seguro que sí: consultorios, tiendas, restaurantes, talleres, viveros y negocios de servicios. En la demostración lo vemos con ejemplos de tu propio negocio.
+- ¿Qué pasa en la demostración y diagnóstico sin costo? Es una reunión de 45 minutos, en persona en Quito o por videollamada. Te mostramos el asistente funcionando, revisamos qué tareas se repiten en tu negocio y te decimos con honestidad qué conviene automatizar primero. No tienes que comprar nada.
+- ¿DANOS IA trabaja con WhatsApp de forma oficial? Sí. Empresa verificada por Meta y proveedor de tecnología aprobado por Meta: el asistente usa la API oficial de WhatsApp Business, no aplicaciones no oficiales que ponen en riesgo tu número.
+- ¿Mis datos y los de mis clientes están seguros? Se guardan en un servidor propio de DANOS IA, con los datos delicados cifrados, y solo tú y nuestro equipo tienen acceso. No los vendemos ni los usamos para otra cosa. El detalle está en la política de privacidad.

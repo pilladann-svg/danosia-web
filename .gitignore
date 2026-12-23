@@ -8,3 +8,10 @@ icono-meta-1024.png
 *.log
 .DS_Store
 Thumbs.db
+# Maquetas de brainstorming (locales)
+.superpowers/
+__pycache__/
+# Documentos internos con nombres de clientes (el repo es publico)
+docs/superpowers/
+privado/
+*.zip.bak
