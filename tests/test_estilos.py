@@ -64,6 +64,16 @@ class Estilos(unittest.TestCase):
                     else:
                         self.assertIn('loading="lazy"', img)
 
+    def test_ejemplos_sin_texto_gris(self):
+        # Las pantallitas (.ui) van dentro de .feat: una regla ".feat p" con color las pinta de gris
+        # sobre fondo claro (PageSpeed: contraste insuficiente). El texto de la tarjeta va en .feat .tx.
+        with open(os.path.join(RAIZ, 'assets', 'web.css'), encoding='utf-8') as f:
+            css = f.read()
+        for sel, decl in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
+            for s in sel.split(','):
+                with self.subTest(selector=s.strip()):
+                    self.assertFalse(re.fullmatch(r'\.feat (p|span|b)', s.strip()) and 'color' in decl)
+
     def test_aria_label_con_rol(self):
         # aria-label solo en elementos que lo admiten: a, button, nav, o con role explícito
         for ruta, h in self.paginas.items():
