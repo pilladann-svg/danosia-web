@@ -45,6 +45,14 @@ class Seo(unittest.TestCase):
         self.assertIn('error_page 404 /404.html;', conf)
         self.assertNotIn('error_page 404 /index.html;', conf)
 
+    def test_nginx_una_sola_direccion(self):
+        # Search Console (27-dic): "Duplicada sin canónica" porque www servía las mismas páginas,
+        # y /consultorios redirigía a http:// (el proxy termina el https) antes de volver a https.
+        with open(os.path.join(RAIZ, 'nginx.conf'), encoding='utf-8') as f:
+            conf = f.read()
+        self.assertRegex(conf, r'if \(\$host = www\.danosia\.app\) \{\s*return 301 https://danosia\.app\$request_uri;\s*\}')
+        self.assertIn('absolute_redirect off;', conf)
+
 
 if __name__ == '__main__':
     unittest.main()
