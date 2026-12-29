@@ -64,6 +64,17 @@ class Estilos(unittest.TestCase):
                     else:
                         self.assertIn('loading="lazy"', img)
 
+    def test_panel_portada_recto_y_nitido(self):
+        # En PC el panel del CRM iba girado en 3D (perspective + rotate): el navegador suaviza el
+        # texto girado y se ve borroso y torcido. Debe ir recto y los nombres en una sola línea.
+        with open(os.path.join(RAIZ, 'assets', 'web.css'), encoding='utf-8') as f:
+            css = f.read()
+        reglas = {}
+        for sel, decl in re.findall(r'([^{}@]+)\{([^{}]*)\}', css):
+            reglas.setdefault(sel.strip(), decl)  # la regla base (la primera), no la del celular
+        self.assertNotRegex(reglas['.screen'], r'rotate|perspective')
+        self.assertIn('white-space:nowrap', reglas['.lead-c'])
+
     def test_ejemplos_sin_texto_gris(self):
         # Las pantallitas (.ui) van dentro de .feat: una regla ".feat p" con color las pinta de gris
         # sobre fondo claro (PageSpeed: contraste insuficiente). El texto de la tarjeta va en .feat .tx.
