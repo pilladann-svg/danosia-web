@@ -73,7 +73,9 @@ class Estilos(unittest.TestCase):
         for sel, decl in re.findall(r'([^{}@]+)\{([^{}]*)\}', css):
             reglas.setdefault(sel.strip(), decl)  # la regla base (la primera), no la del celular
         self.assertNotRegex(reglas['.screen'], r'rotate|perspective')
-        self.assertIn('white-space:nowrap', reglas['.lead-c'])
+        pc = re.search(r'@media \(min-width: 721px\)\{(.*?)\n\}', css, re.S)
+        self.assertIsNotNone(pc)  # lo nuevo va solo en PC: el celular queda como antes (pedido de Dan)
+        self.assertRegex(pc.group(1), r'\.lead-c\{[^}]*white-space:nowrap')
 
     def test_ejemplos_sin_texto_gris(self):
         # Las pantallitas (.ui) van dentro de .feat: una regla ".feat p" con color las pinta de gris
